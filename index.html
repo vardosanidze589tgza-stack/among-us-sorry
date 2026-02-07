@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Meeting 🚨</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1e1e2f, #0b0b14);
+      font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      padding: 30px 40px;
+      max-width: 420px;
+      box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+      animation: pop 0.6s ease-out;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 2.2rem;
+      color: #ff4d4d;
+      text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .sus {
+      font-size: 1.4rem;
+      margin: 15px 0;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      background: #ff4d4d;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 0 #c73737;
+    }
+
+    button:hover {
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 #c73737;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚨 Emergency Meeting 🚨</h1>
+    <p>It has been reported that I</p>
+    <div class="sus">🟥 <strong>couldn't play Among Us with you</strong> 🟥</div>
+    <p>
+      I swear I’m not the imposter…
+      just tragically busy 😭
+    </p>
+    <button onclick="forgive()">Vote: Forgive ❤️</button>
+    <p id="result" style="margin-top:15px;"></p>
+  </div>
+
+  <script>
+    function forgive() {
+      const messages = [
+        "You were not ejected. Friendship remains. 🛸",
+        "Crewmate confirmed. Let’s play next time! 🎮",
+        "Vote skipped. But you owe me a game 😌",
+        "Imposter energy forgiven… this time 👀"
+      ];
+      const msg = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById('result').textContent = msg;
+    }
+  </script>
+</body>
+</html>
